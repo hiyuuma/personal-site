@@ -1,5 +1,5 @@
 ---
-title: "第0章 学習環境の準備"
+title: "AWSインフラ入門ハンズオン 第0章 学習環境の準備"
 date: 2026-11-29
 description: "安全な学習用アカウントと記録用リポジトリを準備します。無料プランの選び方、MFA、予算アラートまでを扱います。"
 tags: ["AWS", "ハンズオン"]
@@ -141,4 +141,4 @@ aws-handson-log/
 
 ---
 
-[第1章 AWSの基礎概念 →](/articles/aws-handson-ch01/)
+[AWSインフラ入門ハンズオン 第1章 AWSの基礎概念 →](/articles/aws-handson-ch01/)

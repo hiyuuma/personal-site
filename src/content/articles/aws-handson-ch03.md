@@ -1,5 +1,5 @@
 ---
-title: "第3章 ハンズオン：VPC で2AZのネットワークを作る"
+title: "AWSインフラ入門ハンズオン 第3章 VPCで2AZのネットワークを作る"
 date: 2026-11-29
 description: "VPCで2つのAZに分けた自前ネットワークを作ります。"
 tags: ["AWS", "ハンズオン"]
@@ -80,4 +80,4 @@ source_material: "AWSインフラエンジニア入門 ハンズオン学習ガ�
 
 ---
 
-[← 第2章 ハンズオン：IAM で権限を設計する](/articles/aws-handson-ch02/) ／ [第4章 ハンズオン：EC2 でWebサーバーを立てる →](/articles/aws-handson-ch04/)
+[← AWSインフラ入門ハンズオン 第2章 IAMで権限を設計する](/articles/aws-handson-ch02/) ／ [AWSインフラ入門ハンズオン 第4章 EC2でWebサーバーを立てる →](/articles/aws-handson-ch04/)

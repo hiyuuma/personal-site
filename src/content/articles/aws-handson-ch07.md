@@ -1,5 +1,5 @@
 ---
-title: "第7章 ハンズオン：S3 で作業記録ページを公開する"
+title: "AWSインフラ入門ハンズオン 第7章 S3で作業記録ページを公開する"
 date: 2026-11-29
 description: "S3の静的サイトホスティングで作業記録ページを公開します。"
 tags: ["AWS", "ハンズオン"]
@@ -103,4 +103,4 @@ aws s3api list-object-versions --bucket <バケット名> --prefix index.html \
 
 ---
 
-[← 第6章 ハンズオン：RDS でプライベートなDBを作る](/articles/aws-handson-ch06/) ／ [第8章 ハンズオン：CloudWatch で監視と通知を作る →](/articles/aws-handson-ch08/)
+[← AWSインフラ入門ハンズオン 第6章 RDSでプライベートなDBを作る](/articles/aws-handson-ch06/) ／ [AWSインフラ入門ハンズオン 第8章 CloudWatchで監視と通知を作る →](/articles/aws-handson-ch08/)

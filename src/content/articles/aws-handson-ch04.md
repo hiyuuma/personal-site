@@ -1,5 +1,5 @@
 ---
-title: "第4章 ハンズオン：EC2 でWebサーバーを立てる"
+title: "AWSインフラ入門ハンズオン 第4章 EC2でWebサーバーを立てる"
 date: 2026-11-29
 description: "EC2でWebサーバーを1台立て、Session Managerで接続して表示を確認します。"
 tags: ["AWS", "ハンズオン"]
@@ -98,4 +98,4 @@ SSHのポート22を開けず、鍵も配らずに接続できるのがSession M
 
 ---
 
-[← 第3章 ハンズオン：VPC で2AZのネットワークを作る](/articles/aws-handson-ch03/) ／ [第5章 ハンズオン：ALB と Auto Scaling で冗長化する →](/articles/aws-handson-ch05/)
+[← AWSインフラ入門ハンズオン 第3章 VPCで2AZのネットワークを作る](/articles/aws-handson-ch03/) ／ [AWSインフラ入門ハンズオン 第5章 ALBとAuto Scalingで冗長化する →](/articles/aws-handson-ch05/)

@@ -1,5 +1,5 @@
 ---
-title: "第2章 ハンズオン：IAM で権限を設計する"
+title: "AWSインフラ入門ハンズオン 第2章 IAMで権限を設計する"
 date: 2026-11-29
 description: "作業用IAMユーザーとEC2用ロールを作り、権限が拒否される体験まで行います。"
 tags: ["AWS", "ハンズオン"]
@@ -83,4 +83,4 @@ aws iam list-users --query "Users[].UserName" --output table
 
 ---
 
-[← 第1章 AWSの基礎概念](/articles/aws-handson-ch01/) ／ [第3章 ハンズオン：VPC で2AZのネットワークを作る →](/articles/aws-handson-ch03/)
+[← AWSインフラ入門ハンズオン 第1章 AWSの基礎概念](/articles/aws-handson-ch01/) ／ [AWSインフラ入門ハンズオン 第3章 VPCで2AZのネットワークを作る →](/articles/aws-handson-ch03/)

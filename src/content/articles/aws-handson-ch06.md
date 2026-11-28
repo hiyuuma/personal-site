@@ -1,5 +1,5 @@
 ---
-title: "第6章 ハンズオン：RDS でプライベートなDBを作る"
+title: "AWSインフラ入門ハンズオン 第6章 RDSでプライベートなDBを作る"
 date: 2026-11-29
 description: "RDS for MySQLをプライベートサブネットに作り、Webサーバーから接続します。"
 tags: ["AWS", "ハンズオン"]
@@ -90,4 +90,4 @@ CloudShellで同じ `mysql` コマンド（CloudShellでは `sudo dnf install -y
 
 ---
 
-[← 第5章 ハンズオン：ALB と Auto Scaling で冗長化する](/articles/aws-handson-ch05/) ／ [第7章 ハンズオン：S3 で作業記録ページを公開する →](/articles/aws-handson-ch07/)
+[← AWSインフラ入門ハンズオン 第5章 ALBとAuto Scalingで冗長化する](/articles/aws-handson-ch05/) ／ [AWSインフラ入門ハンズオン 第7章 S3で作業記録ページを公開する →](/articles/aws-handson-ch07/)

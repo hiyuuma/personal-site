@@ -1,5 +1,5 @@
 ---
-title: "第8章 ハンズオン：CloudWatch で監視と通知を作る"
+title: "AWSインフラ入門ハンズオン 第8章 CloudWatchで監視と通知を作る"
 date: 2026-11-29
 description: "CloudWatchのアラームとSNS通知、ダッシュボードを作ります。"
 tags: ["AWS", "ハンズオン"]
@@ -80,4 +80,4 @@ CloudWatch →「ダッシュボード」→ `handson-dashboard` を作成し、
 
 ---
 
-[← 第7章 ハンズオン：S3 で作業記録ページを公開する](/articles/aws-handson-ch07/) ／ [第9章 ハンズオン：CloudFormation でネットワークをコード化する →](/articles/aws-handson-ch09/)
+[← AWSインフラ入門ハンズオン 第7章 S3で作業記録ページを公開する](/articles/aws-handson-ch07/) ／ [AWSインフラ入門ハンズオン 第9章 CloudFormationでネットワークをコード化する →](/articles/aws-handson-ch09/)

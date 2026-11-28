@@ -1,5 +1,5 @@
 ---
-title: "第9章 ハンズオン：CloudFormation でネットワークをコード化する"
+title: "AWSインフラ入門ハンズオン 第9章 CloudFormationでネットワークをコード化する"
 date: 2026-11-29
 description: "第3章のネットワークをCloudFormationテンプレートで再現し、ドリフト検出まで体験します。"
 tags: ["AWS", "ハンズオン"]
@@ -197,4 +197,4 @@ aws cloudformation wait stack-delete-complete --stack-name handson-cfn-vpc
 
 ---
 
-[← 第8章 ハンズオン：CloudWatch で監視と通知を作る](/articles/aws-handson-ch08/) ／ [第10章 後片付けとコスト確認 →](/articles/aws-handson-ch10/)
+[← AWSインフラ入門ハンズオン 第8章 CloudWatchで監視と通知を作る](/articles/aws-handson-ch08/) ／ [AWSインフラ入門ハンズオン 第10章 後片付けとコスト確認 →](/articles/aws-handson-ch10/)

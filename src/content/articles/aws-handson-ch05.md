@@ -1,5 +1,5 @@
 ---
-title: "第5章 ハンズオン：ALB と Auto Scaling で冗長化する"
+title: "AWSインフラ入門ハンズオン 第5章 ALBとAuto Scalingで冗長化する"
 date: 2026-11-29
 description: "ALBとAuto Scalingで負荷分散と自動復旧を実現します。"
 tags: ["AWS", "ハンズオン"]
@@ -85,4 +85,4 @@ source_material: "AWSインフラエンジニア入門 ハンズオン学習ガ�
 
 ---
 
-[← 第4章 ハンズオン：EC2 でWebサーバーを立てる](/articles/aws-handson-ch04/) ／ [第6章 ハンズオン：RDS でプライベートなDBを作る →](/articles/aws-handson-ch06/)
+[← AWSインフラ入門ハンズオン 第4章 EC2でWebサーバーを立てる](/articles/aws-handson-ch04/) ／ [AWSインフラ入門ハンズオン 第6章 RDSでプライベートなDBを作る →](/articles/aws-handson-ch06/)

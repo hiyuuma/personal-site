@@ -1,5 +1,5 @@
 ---
-title: "第10章 後片付けとコスト確認"
+title: "AWSインフラ入門ハンズオン 第10章 後片付けとコスト確認"
 date: 2026-11-29
 description: "全リソースの後片付けと請求確認を行います。付録として作業記録テンプレートと次のステップも収録します。"
 tags: ["AWS", "ハンズオン"]
@@ -167,4 +167,4 @@ IAM / VPC / EC2 / Systems Manager / ELB / EC2 Auto Scaling / RDS / S3 / CloudWat
 
 ---
 
-[← 第9章 ハンズオン：CloudFormation でネットワークをコード化する](/articles/aws-handson-ch09/)
+[← AWSインフラ入門ハンズオン 第9章 CloudFormationでネットワークをコード化する](/articles/aws-handson-ch09/)

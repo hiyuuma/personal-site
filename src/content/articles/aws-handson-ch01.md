@@ -1,5 +1,5 @@
 ---
-title: "第1章 AWSの基礎概念"
+title: "AWSインフラ入門ハンズオン 第1章 AWSの基礎概念"
 date: 2026-11-29
 description: "クラウドとAWSの全体像、リージョンとAZ、責任共有モデルなど、ハンズオンの前提になる基礎概念を整理します。"
 tags: ["AWS", "ハンズオン"]
@@ -58,4 +58,4 @@ AWSとユーザーで、守る範囲が分かれています。
 
 ---
 
-[← 第0章 学習環境の準備](/articles/aws-handson-ch00/) ／ [第2章 ハンズオン：IAM で権限を設計する →](/articles/aws-handson-ch02/)
+[← AWSインフラ入門ハンズオン 第0章 学習環境の準備](/articles/aws-handson-ch00/) ／ [AWSインフラ入門ハンズオン 第2章 IAMで権限を設計する →](/articles/aws-handson-ch02/)
