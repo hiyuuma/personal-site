@@ -1,22 +1,33 @@
 :root {
-  --bg: #fbfaf8;
-  --fg: #22211f;
-  --muted: #6f6a63;
-  --border: #e3ded6;
-  --accent: #2b5a86;
-  --surface: #f2efe9;
-  --code-bg: #eeebe4;
+  color-scheme: light dark;
+  --bg: #fcfbf8;
+  --fg: #252420;
+  --muted: #625d54;
+  --border: #ddd8ce;
+  --control-border: #8b8275;
+  --accent: #285779;
+  --surface: #f4f1ea;
+  --code-bg: #f0ede6;
+  --verified-fg: #315845;
+  --verified-bg: #eaf0e8;
+  --verified-border: #b7c8b8;
+  --selection-bg: #d9e7f0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1c1b1a;
-    --fg: #e6e2dc;
-    --muted: #a09a90;
-    --border: #38352f;
-    --accent: #7fa8cf;
-    --surface: #262422;
-    --code-bg: #2b2925;
+    --bg: #1c1b19;
+    --fg: #ece8df;
+    --muted: #b7b0a4;
+    --border: #3e3a34;
+    --control-border: #82796c;
+    --accent: #a0c6e3;
+    --surface: #252320;
+    --code-bg: #2c2924;
+    --verified-fg: #b2d3be;
+    --verified-bg: #25362e;
+    --verified-border: #526e5f;
+    --selection-bg: #304e63;
   }
 }
 
@@ -25,8 +36,9 @@
 }
 
 html {
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  line-height: 1.8;
+  font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
   color: var(--fg);
   background: var(--bg);
   font-size: 16px;
@@ -43,10 +55,27 @@ img {
 
 a {
   color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--fg);
+  background: var(--selection-bg);
 }
 
 .site-header {
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .site-header .inner {
@@ -67,17 +96,24 @@ a {
   color: var(--fg);
 }
 
+.site-name:hover {
+  color: var(--accent);
+}
+
 .site-nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
 }
 
 .site-nav a {
-  color: var(--fg);
+  color: var(--muted);
   text-decoration: none;
 }
 
 .site-nav a:hover {
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -85,10 +121,13 @@ main {
   max-width: 42rem;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
+  line-break: strict;
+  overflow-wrap: anywhere;
 }
 
 .site-footer {
   border-top: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .site-footer .inner {
@@ -102,14 +141,35 @@ main {
   gap: 0.5rem 1.5rem;
 }
 
-h1 {
-  font-size: 1.6rem;
+h1,
+h2,
+h3 {
   line-height: 1.4;
+  font-feature-settings: "palt";
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+  margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: 1.25rem;
-  margin-top: 2.5rem;
+  font-size: 1.375rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  font-feature-settings: "palt";
+}
+
+article > .post-meta {
+  margin-bottom: 1.5rem;
 }
 
 .lede {
@@ -123,7 +183,7 @@ h2 {
 }
 
 .post-list li {
-  padding: 1rem 0;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -138,27 +198,34 @@ h2 {
 }
 
 .post-list a:hover {
+  color: var(--accent);
   text-decoration: underline;
+}
+
+.post-list p {
+  margin: 0.5rem 0 0;
 }
 
 .post-meta {
   color: var(--muted);
   font-size: 0.85rem;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
   align-items: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .badge-verified {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  padding: 0.05rem 0.4rem;
+  color: var(--verified-fg);
+  background: var(--verified-bg);
+  border: 1px solid var(--verified-border);
+  border-radius: 4px;
+  padding: 0.125rem 0.375rem;
   line-height: 1.4;
 }
 
@@ -172,28 +239,33 @@ h2 {
 }
 
 .measure-box h2 {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
 }
 
 .measure-box dl {
   margin: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.25rem 1.25rem;
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  gap: 0.375rem 1rem;
 }
 
 .measure-box dt {
   color: var(--muted);
-  white-space: nowrap;
 }
 
 .measure-box dd {
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .tag {
   color: var(--muted);
+  background: var(--surface);
+  border-radius: 3px;
+  padding: 0 0.375rem;
   font-size: 0.8rem;
 }
 
@@ -202,34 +274,43 @@ h2 {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--border);
   font-size: 0.875rem;
   align-items: center;
 }
 
 .filter-bar select {
   font: inherit;
+  font-size: 1rem;
+  max-width: 100%;
   color: var(--fg);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: 4px;
-  padding: 0.3rem 0.5rem;
+  padding: 0.25rem 0.5rem;
 }
 
 .filter-count {
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 pre {
   background: var(--code-bg);
-  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+  padding: 1rem;
   border-radius: 4px;
   overflow-x: auto;
   font-size: 0.85rem;
   line-height: 1.6;
+  letter-spacing: normal;
 }
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-feature-settings: normal;
 }
 
 p code, li code {
@@ -241,21 +322,32 @@ p code, li code {
 
 blockquote {
   margin: 1.5rem 0;
-  padding: 0 1.25rem;
-  border-left: 3px solid var(--border);
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-inline-start: 2px solid var(--control-border);
   color: var(--muted);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 table {
   border-collapse: collapse;
   width: 100%;
+  margin: 1.5rem 0;
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 th, td {
   border: 1px solid var(--border);
-  padding: 0.4rem 0.75rem;
-  text-align: left;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface);
 }
 
 hr {
@@ -270,4 +362,18 @@ hr {
   border: 1px dashed var(--border);
   border-radius: 4px;
   padding: 0.5rem 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  main {
+    padding-top: 2rem;
+  }
+
+  .measure-box {
+    padding-inline: 0.75rem;
+  }
+
+  th, td {
+    padding-inline: 0.5rem;
+  }
 }
