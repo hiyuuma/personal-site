@@ -1,5 +1,5 @@
 ---
-title: "サイトを立ち上げました"
+title: "【サンプル】サイトを立ち上げました"
 date: 2026-11-28
 description: "Applied Knowledge Studio を始めるにあたっての抱負。"
 tags: ["お知らせ"]

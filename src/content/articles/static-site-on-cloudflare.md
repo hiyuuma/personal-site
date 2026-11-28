@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare Pages に静的サイトをデプロイするハンズオン"
+title: "【サンプル】Cloudflare Pages に静的サイトをデプロイするハンズオン"
 date: 2026-11-25
 description: "Astro で作った静的サイトを Cloudflare Pages に載せるまでの手順と実測記録。"
 tags: ["Cloudflare", "Astro", "静的サイト"]
