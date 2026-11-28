@@ -14,7 +14,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 const allArticles = await getCollection('articles', ({ data }) => !data.draft);
-// シリーズものは、シリーズ内の最新日付の位置にまとめて、章の順番（series_order 昇順）で並べる
+// シリーズものは、シリーズ内の最新日付の位置にまとめて、新しい章から（series_order 降順）並べる
 const seriesLatest = new Map<string, number>();
 for (const a of allArticles) {
   if (a.data.series) {
@@ -29,7 +29,7 @@ const articles = allArticles.sort((a, b) => {
   const db = b.data.series ? seriesLatest.get(b.data.series)! : b.data.date.getTime();
   if (db !== da) return db - da;
   if (a.data.series && a.data.series === b.data.series) {
-    return (a.data.series_order ?? 0) - (b.data.series_order ?? 0);
+    return (b.data.series_order ?? 0) - (a.data.series_order ?? 0);
   }
   return b.data.date.getTime() - a.data.date.getTime();
 });

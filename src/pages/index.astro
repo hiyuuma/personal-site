@@ -17,7 +17,7 @@ const entries = [
     const as = 'series' in a.entry.data ? a.entry.data : null;
     const bs = 'series' in b.entry.data ? b.entry.data : null;
     if (as?.series && as.series === bs?.series) {
-      return (as.series_order ?? 0) - (bs?.series_order ?? 0);
+      return (bs?.series_order ?? 0) - (as.series_order ?? 0);
     }
     return 0;
   })
