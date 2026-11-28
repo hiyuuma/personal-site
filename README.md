@@ -1,6 +1,7 @@
-# personal-site
+# Applied Knowledge Studio
 
-個人サイト（Cloudflare Pages + Astro、完全静的）のリポジトリ。
+個人サイト「Applied Knowledge Studio」（AKS）のリポジトリ。Cloudflare Pages + Astro、完全静的。
+運営：Azure Kamsaki oSushi
 
 - 構成：①個人ブログ（技術ブログ＋テキスト）／②ハンズオン・アーキテクチャ等の「実検証済み」記事／プロフィール＋仕事の窓口
 - 方針：情報は全部無料、有料は個人の時間だけ
