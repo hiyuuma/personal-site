@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import VerifiedBadge from '../components/VerifiedBadge.astro';
+import { getCollection } from 'astro:content';
+import { isVerified, formatDate } from '../utils/content';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+
+const entries = [
+  ...posts.map((p) => ({ kind: 'blog' as const, entry: p, date: p.data.date })),
+  ...articles.map((a) => ({ kind: 'articles' as const, entry: a, date: a.data.date })),
+]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 5);
+---
+<Base title="Applied Knowledge Studio" description="Azure Kamsaki oSushi が、実際に検証したハンズオンとアーキテクチャを記録する場所">
+  <h1>Applied Knowledge Studio</h1>
+  <p class="lede">Azure Kamsaki oSushi が、実際に検証したハンズオンとアーキテクチャを記録する場所。</p>
+
+  <h2>新着</h2>
+  <ul class="post-list">
+    {entries.map(({ kind, entry }) => (
+      <li>
+        <a href={`/${kind}/${entry.id}/`}>{entry.data.title}</a>
+        <div class="post-meta">
+          <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+          <span>{kind === 'blog' ? 'ブログ' : '記事'}</span>
+          {'category' in entry.data && isVerified(entry.data) && <VerifiedBadge />}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <h2>セクション</h2>
+  <p>
+    <a href="/articles/">記事</a> — 手順どおりにやってみて、実際にかかった時間と費用を記録したハンズオンやアーキテクチャの記事。<br />
+    <a href="/blog/">ブログ</a> — 技術的な覚え書きや日々のテキスト。
+  </p>
+
+  <h2>仕事の窓口</h2>
+  <p>相談・出演・開発の依頼については <a href="/about/">About</a> にまとめています。</p>
+</Base>

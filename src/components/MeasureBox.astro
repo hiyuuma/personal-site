@@ -1,0 +1,43 @@
+---
+interface Props {
+  verified_date?: Date;
+  duration_min_actual?: number;
+  cost_yen_actual?: number;
+  target_version?: string;
+}
+const { verified_date, duration_min_actual, cost_yen_actual, target_version } = Astro.props;
+
+export function formatDate(d?: Date): string {
+  if (!d) return '';
+  return d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+<div class="measure-box">
+  <h2>実測データ</h2>
+  <dl>
+    {verified_date && (
+      <>
+        <dt>実施日</dt>
+        <dd>{formatDate(verified_date)}</dd>
+      </>
+    )}
+    {duration_min_actual !== undefined && (
+      <>
+        <dt>所要時間（実測）</dt>
+        <dd>{duration_min_actual} 分</dd>
+      </>
+    )}
+    {cost_yen_actual !== undefined && (
+      <>
+        <dt>費用（実測）</dt>
+        <dd>{cost_yen_actual.toLocaleString('ja-JP')} 円</dd>
+      </>
+    )}
+    {target_version && (
+      <>
+        <dt>対象バージョン</dt>
+        <dd>{target_version}</dd>
+      </>
+    )}
+  </dl>
+</div>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../utils/content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="ブログ" description="技術的な覚え書きと日々のテキスト">
+  <h1>ブログ</h1>
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li>
+        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+        <div class="post-meta">
+          <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          {p.data.tags.map((t) => <span class="tag">#{t}</span>)}
+        </div>
+        {p.data.description && <p>{p.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>

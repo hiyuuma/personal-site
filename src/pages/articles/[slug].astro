@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import VerifiedBadge from '../../components/VerifiedBadge.astro';
+import MeasureBox from '../../components/MeasureBox.astro';
+import { getCollection, render } from 'astro:content';
+import { isVerified, formatDate } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const categoryLabels: Record<string, string> = {
+  'hands-on': 'ハンズオン',
+  'rag': 'RAG',
+  'ai-agent': 'AIエージェント',
+  'cloud': 'クラウド',
+  'architecture': 'アーキテクチャ',
+  'other': 'その他',
+};
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const verified = isVerified(article.data);
+---
+<Base title={article.data.title} description={article.data.description}>
+  <article>
+    <h1>{article.data.title}</h1>
+    <div class="post-meta">
+      <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+      <span>{categoryLabels[article.data.category] ?? article.data.category}</span>
+      {verified && <VerifiedBadge />}
+      {article.data.series && <span>シリーズ：{article.data.series}</span>}
+      {article.data.tags.map((t) => <span class="tag">#{t}</span>)}
+    </div>
+    {(article.data.verified_date || article.data.duration_min_actual !== undefined || article.data.cost_yen_actual !== undefined || article.data.target_version) && (
+      <MeasureBox
+        verified_date={article.data.verified_date}
+        duration_min_actual={article.data.duration_min_actual}
+        cost_yen_actual={article.data.cost_yen_actual}
+        target_version={article.data.target_version}
+      />
+    )}
+    <Content />
+  </article>
+</Base>

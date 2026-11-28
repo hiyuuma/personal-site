@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import VerifiedBadge from '../../components/VerifiedBadge.astro';
+import { getCollection } from 'astro:content';
+import { isVerified, formatDate } from '../../utils/content';
+
+const categoryLabels: Record<string, string> = {
+  'hands-on': 'ハンズオン',
+  'rag': 'RAG',
+  'ai-agent': 'AIエージェント',
+  'cloud': 'クラウド',
+  'architecture': 'アーキテクチャ',
+  'other': 'その他',
+};
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const categories = [...new Set(articles.map((a) => a.data.category))];
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();
+---
+<Base title="記事" description="実際に検証したハンズオンとアーキテクチャの記事">
+  <h1>記事</h1>
+  <div class="filter-bar">
+    <label>
+      カテゴリ
+      <select id="filter-category">
+        <option value="">すべて</option>
+        {categories.map((c) => <option value={c}>{categoryLabels[c] ?? c}</option>)}
+      </select>
+    </label>
+    <label>
+      タグ
+      <select id="filter-tag">
+        <option value="">すべて</option>
+        {tags.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </label>
+    <span class="filter-count"><span id="filter-count">{articles.length}</span> 件</span>
+  </div>
+  <ul class="post-list" id="article-list">
+    {articles.map((a) => (
+      <li
+        data-category={a.data.category}
+        data-tags={a.data.tags.join(',')}
+      >
+        <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+        <div class="post-meta">
+          <time datetime={a.data.date.toISOString()}>{formatDate(a.data.date)}</time>
+          <span>{categoryLabels[a.data.category] ?? a.data.category}</span>
+          {isVerified(a.data) && <VerifiedBadge />}
+          {a.data.tags.map((t) => <span class="tag">#{t}</span>)}
+        </div>
+        {a.data.description && <p>{a.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+  <script is:inline>
+    const catSel = document.getElementById('filter-category');
+    const tagSel = document.getElementById('filter-tag');
+    const count = document.getElementById('filter-count');
+    const items = document.querySelectorAll('#article-list > li');
+
+    function applyFilter() {
+      const cat = catSel.value;
+      const tag = tagSel.value;
+      let visible = 0;
+      items.forEach((li) => {
+        const catOk = !cat || li.dataset.category === cat;
+        const tagOk = !tag || (li.dataset.tags || '').split(',').includes(tag);
+        const show = catOk && tagOk;
+        li.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      count.textContent = String(visible);
+    }
+
+    catSel.addEventListener('change', applyFilter);
+    tagSel.addEventListener('change', applyFilter);
+  </script>
+</Base>

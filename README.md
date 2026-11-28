@@ -9,3 +9,11 @@
 - 記事化フロー：資料を渡す → Muse が検証 → 本人が実検証 → 補足情報を渡す → Muse が記事化 → 本人確認後に公開
 
 状態：Phase 0（方針・判断材料の整備）。Astro プロジェクトの初期化は Phase 1。
+
+## 開発手順
+
+```sh
+npm install   # 依存のインストール
+npm run dev   # 開発サーバ起動（http://localhost:4321）
+npm run build # 静的ビルド（dist/ に出力）
+```
