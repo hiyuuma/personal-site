@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} ogType="article" ogImage={`/og/blog-${post.id}.png`}>
   <article>
     <h1>{post.data.title}</h1>
     <div class="post-meta">

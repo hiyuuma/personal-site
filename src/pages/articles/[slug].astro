@@ -26,7 +26,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const verified = isVerified(article.data);
 ---
-<Base title={article.data.title} description={article.data.description}>
+<Base title={article.data.title} description={article.data.description} ogType="article" ogImage={`/og/articles-${article.id}.png`}>
   <article>
     <h1>{article.data.title}</h1>
     <div class="post-meta">
