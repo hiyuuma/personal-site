@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "EC2でWebサーバーを1台立て、Session Managerで接続して表示を確認します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 4
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "VPCで2つのAZに分けた自前ネットワークを作ります。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 3
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

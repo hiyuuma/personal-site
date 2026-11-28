@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "クラウドとAWSの全体像、リージョンとAZ、責任共有モデルなど、ハンズオンの前提になる基礎概念を整理します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 1
 category: hands-on
 fleet_checked_date: 2026-11-28
 source_material: "AWSインフラエンジニア入門 ハンズオン学習ガイド"

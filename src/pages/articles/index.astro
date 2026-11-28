@@ -13,8 +13,26 @@ const categoryLabels: Record<string, string> = {
   'other': 'その他',
 };
 
-const articles = (await getCollection('articles', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+// シリーズものは、シリーズ内の最新日付の位置にまとめて、章の順番（series_order 昇順）で並べる
+const seriesLatest = new Map<string, number>();
+for (const a of allArticles) {
+  if (a.data.series) {
+    const t = a.data.date.getTime();
+    if (!seriesLatest.has(a.data.series) || t > seriesLatest.get(a.data.series)!) {
+      seriesLatest.set(a.data.series, t);
+    }
+  }
+}
+const articles = allArticles.sort((a, b) => {
+  const da = a.data.series ? seriesLatest.get(a.data.series)! : a.data.date.getTime();
+  const db = b.data.series ? seriesLatest.get(b.data.series)! : b.data.date.getTime();
+  if (db !== da) return db - da;
+  if (a.data.series && a.data.series === b.data.series) {
+    return (a.data.series_order ?? 0) - (b.data.series_order ?? 0);
+  }
+  return b.data.date.getTime() - a.data.date.getTime();
+});
 
 const categories = [...new Set(articles.map((a) => a.data.category))];
 const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();

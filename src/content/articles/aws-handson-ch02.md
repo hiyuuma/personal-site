@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "作業用IAMユーザーとEC2用ロールを作り、権限が拒否される体験まで行います。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 2
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

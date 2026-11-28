@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "第3章のネットワークをCloudFormationテンプレートで再現し、ドリフト検出まで体験します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 9
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

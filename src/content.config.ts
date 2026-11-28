@@ -7,6 +7,7 @@ const blogSchema = z.object({
   description: z.string().optional(),
   tags: z.array(z.string()).default([]),
   series: z.string().optional(),
+  series_order: z.number().optional(),
   draft: z.boolean().default(false),
 });
 

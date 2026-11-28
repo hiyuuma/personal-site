@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "ALBとAuto Scalingで負荷分散と自動復旧を実現します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 5
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

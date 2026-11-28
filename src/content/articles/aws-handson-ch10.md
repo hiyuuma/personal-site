@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "全リソースの後片付けと請求確認を行います。付録として作業記録テンプレートと次のステップも収録します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 10
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

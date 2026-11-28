@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "RDS for MySQLをプライベートサブネットに作り、Webサーバーから接続します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 6
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

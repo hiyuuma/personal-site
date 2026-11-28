@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "CloudWatchのアラームとSNS通知、ダッシュボードを作ります。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 8
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28

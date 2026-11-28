@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "安全な学習用アカウントと記録用リポジトリを準備します。無料プランの選び方、MFA、予算アラートまでを扱います。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 0
 category: hands-on
 fleet_checked_date: 2026-11-28
 source_material: "AWSインフラエンジニア入門 ハンズオン学習ガイド"

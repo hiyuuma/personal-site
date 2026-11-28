@@ -11,7 +11,16 @@ const entries = [
   ...posts.map((p) => ({ kind: 'blog' as const, entry: p, date: p.data.date })),
   ...articles.map((a) => ({ kind: 'articles' as const, entry: a, date: a.data.date })),
 ]
-  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .sort((a, b) => {
+    const diff = b.date.getTime() - a.date.getTime();
+    if (diff !== 0) return diff;
+    const as = 'series' in a.entry.data ? a.entry.data : null;
+    const bs = 'series' in b.entry.data ? b.entry.data : null;
+    if (as?.series && as.series === bs?.series) {
+      return (as.series_order ?? 0) - (bs?.series_order ?? 0);
+    }
+    return 0;
+  })
   .slice(0, 5);
 ---
 <Base title="Applied Knowledge Studio" description="Azure Kamsaki oSushi が、実際に検証したハンズオンとアーキテクチャを記録する場所">

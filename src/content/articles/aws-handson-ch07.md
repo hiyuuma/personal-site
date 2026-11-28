@@ -4,6 +4,7 @@ date: 2026-11-29
 description: "S3の静的サイトホスティングで作業記録ページを公開します。"
 tags: ["AWS", "ハンズオン"]
 series: "AWSインフラ入門ハンズオン"
+series_order: 7
 category: hands-on
 verified_date: 2026-11-28
 fleet_checked_date: 2026-11-28
