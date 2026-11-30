@@ -1,0 +1,2 @@
+TURNSTILE_SECRET=replace-with-local-turnstile-secret
+ADMIN_TOKEN=replace-with-local-admin-token
