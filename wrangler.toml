@@ -1,0 +1,7 @@
+name = "applied-knowledge-studio"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aks-comments"
+database_id = "f1f753ce-abe6-45aa-a160-5a86537eb196"
