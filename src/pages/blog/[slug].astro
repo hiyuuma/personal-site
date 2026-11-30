@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import Comments from '../../components/Comments.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/content';
 
@@ -23,5 +25,7 @@ const { Content } = await render(post);
       {post.data.tags.map((t) => <span class="tag">#{t}</span>)}
     </div>
     <Content />
+    <ShareButtons title={post.data.title} path={`/blog/${post.id}/`} />
+    <Comments postType="blog" slug={post.id} />
   </article>
 </Base>

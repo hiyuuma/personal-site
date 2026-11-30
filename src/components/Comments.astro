@@ -1,0 +1,293 @@
+---
+interface Props {
+  postType: 'articles' | 'blog';
+  slug: string;
+}
+
+const { postType, slug } = Astro.props;
+const uid = `comments-${postType}-${slug}`;
+---
+
+<section class="comments-section" data-post-type={postType} data-slug={slug} aria-labelledby={`${uid}-heading`}>
+  <h2 id={`${uid}-heading`}>コメント</h2>
+  <div class="comments-list" data-comments-list>
+    <p class="comments-note">コメントを読み込んでいます。</p>
+  </div>
+
+  <form class="comment-form" action="/api/comments" method="post" aria-labelledby={`${uid}-form-heading`}>
+    <h3 id={`${uid}-form-heading`}>コメントを投稿する</h3>
+    <input type="hidden" name="type" value={postType} />
+    <input type="hidden" name="slug" value={slug} />
+
+    <div class="form-field">
+      <label for={`${uid}-name`}>名前（任意・50文字以内）</label>
+      <input id={`${uid}-name`} name="name" type="text" maxlength="50" autocomplete="name" />
+    </div>
+
+    <div class="form-field">
+      <label for={`${uid}-body`}>本文（必須・1000文字以内）</label>
+      <textarea id={`${uid}-body`} name="body" rows="5" maxlength="1000" required></textarea>
+    </div>
+
+    <div class="hp-field" aria-hidden="true">
+      <label for={`${uid}-website`}>ウェブサイト</label>
+      <input id={`${uid}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGZhPDhxFuSEnNYX" data-theme="auto"></div>
+
+    <button type="submit">送信</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  type Comment = {
+    id: number;
+    name: string | null;
+    body: string;
+    created_at: string;
+  };
+
+  type CommentsResponse = {
+    comments?: Comment[];
+    error?: string;
+  };
+
+  const commentSections = document.querySelectorAll<HTMLElement>('.comments-section');
+
+  commentSections.forEach((section) => {
+    const postType = section.dataset.postType ?? '';
+    const slug = section.dataset.slug ?? '';
+    const list = section.querySelector<HTMLElement>('[data-comments-list]');
+    const form = section.querySelector<HTMLFormElement>('form.comment-form');
+    const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = form?.querySelector<HTMLElement>('.form-status');
+
+    if (!list || !form || !submitButton || !status) return;
+
+    const note = (message: string): HTMLParagraphElement => {
+      const element = document.createElement('p');
+      element.className = 'comments-note';
+      element.textContent = message;
+      return element;
+    };
+
+    const renderComments = (comments: Comment[]) => {
+      list.replaceChildren();
+
+      if (comments.length === 0) {
+        list.append(note('まだコメントはありません。'));
+        return;
+      }
+
+      for (const comment of comments) {
+        const item = document.createElement('article');
+        item.className = 'aks-comment-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'aks-comment-meta';
+
+        const name = document.createElement('span');
+        name.className = 'aks-comment-name';
+        name.textContent = comment.name || '匿名';
+
+        const time = document.createElement('time');
+        time.dateTime = comment.created_at;
+        const createdAt = new Date(comment.created_at);
+        time.textContent = Number.isNaN(createdAt.getTime())
+          ? comment.created_at
+          : createdAt.toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
+
+        const body = document.createElement('p');
+        body.className = 'aks-comment-body';
+        body.textContent = comment.body;
+
+        meta.append(name, time);
+        item.append(meta, body);
+        list.append(item);
+      }
+    };
+
+    const loadComments = async () => {
+      try {
+        const params = new URLSearchParams({ type: postType, slug });
+        const response = await fetch(`/api/comments?${params.toString()}`, {
+          headers: { accept: 'application/json' },
+        });
+        const data = await response.json().catch(() => ({})) as CommentsResponse;
+        if (!response.ok) throw new Error(data.error || 'コメントを読み込めませんでした。');
+        renderComments(Array.isArray(data.comments) ? data.comments : []);
+      } catch {
+        list.replaceChildren(note('コメントを読み込めませんでした。時間をおいて再度お試しください。'));
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+
+      if (!form.reportValidity()) return;
+
+      submitButton.disabled = true;
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('/api/comments', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            type: postType,
+            slug,
+            name: String(formData.get('name') ?? ''),
+            body: String(formData.get('body') ?? ''),
+            website: String(formData.get('website') ?? ''),
+            turnstileToken: String(formData.get('cf-turnstile-token') ?? ''),
+          }),
+        });
+        const data = await response.json().catch(() => ({})) as { error?: string };
+
+        if (!response.ok) {
+          throw new Error(data.error || 'コメントを送信できませんでした。時間をおいて再度お試しください。');
+        }
+
+        status.textContent = 'コメントを受け付けました。承認後に表示されます。';
+        form.reset();
+        const widget = section.querySelector('.cf-turnstile');
+        const turnstile = (window as { turnstile?: { reset?: (element?: Element) => void } }).turnstile;
+        turnstile?.reset?.(widget ?? undefined);
+      } catch (error) {
+        status.textContent = error instanceof TypeError
+          ? '通信できませんでした。接続状況をご確認のうえ、再度お試しください。'
+          : error instanceof Error
+            ? error.message
+            : 'コメントを送信できませんでした。時間をおいて再度お試しください。';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    void loadComments();
+  });
+</script>
+
+<style>
+  .comments-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .comments-section h2 {
+    margin-top: 0;
+  }
+
+  .comments-note {
+    color: var(--muted);
+  }
+
+  .comment-form {
+    margin-top: 2rem;
+  }
+
+  .comment-form h3 {
+    margin-top: 0;
+  }
+
+  .form-field {
+    margin-bottom: 1rem;
+  }
+
+  .form-field label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.95rem;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--control-border);
+    border-radius: 4px;
+  }
+
+  .form-field textarea {
+    min-height: 8rem;
+    resize: vertical;
+    line-height: 1.7;
+  }
+
+  .hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .cf-turnstile {
+    margin: 1rem 0;
+    min-height: 65px;
+  }
+
+  .comment-form button {
+    min-height: 44px;
+    padding: 0.375rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .comment-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+
+  .form-status {
+    min-height: 1.5rem;
+    margin: 0.75rem 0 0;
+  }
+
+  :global(.aks-comment-item) {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  :global(.aks-comment-item:last-child) {
+    border-bottom: none;
+  }
+
+  :global(.aks-comment-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(.aks-comment-name) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  :global(.aks-comment-body) {
+    margin: 0.5rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

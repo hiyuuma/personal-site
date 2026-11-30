@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import MeasureBox from '../../components/MeasureBox.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import Comments from '../../components/Comments.astro';
 import { getCollection, render } from 'astro:content';
 import { isVerified, formatDate } from '../../utils/content';
 
@@ -45,5 +47,7 @@ const verified = isVerified(article.data);
       />
     )}
     <Content />
+    <ShareButtons title={article.data.title} path={`/articles/${article.id}/`} />
+    <Comments postType="articles" slug={article.id} />
   </article>
 </Base>

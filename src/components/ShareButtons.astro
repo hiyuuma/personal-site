@@ -1,0 +1,150 @@
+---
+interface Props {
+  title: string;
+  path: string;
+}
+
+const { title, path } = Astro.props;
+const url = new URL(path, Astro.site ?? Astro.url).href;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const urlWithoutProtocol = url.replace(/^https?:\/\//, '');
+const hatenaUrl = url.startsWith('https:')
+  ? `https://b.hatena.ne.jp/entry/s/${urlWithoutProtocol}`
+  : `https://b.hatena.ne.jp/entry/${urlWithoutProtocol}`;
+const copyTargetId = `share-url-${path.replace(/^\/+|\/+$/g, '').replaceAll('/', '-')}`;
+const xUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
+---
+
+<section class="share-buttons" aria-label="この記事をシェアする">
+  <h2>この記事をシェアする</h2>
+  <div class="share-actions">
+    <a href={xUrl} target="_blank" rel="noopener">Xでシェア</a>
+    <a href={lineUrl} target="_blank" rel="noopener">LINEでシェア</a>
+    <a href={hatenaUrl} target="_blank" rel="noopener">はてなブックマークでシェア</a>
+    <span class="share-url" id={copyTargetId}>{url}</span>
+    <button type="button" class="copy-link" command="--copy" commandfor={copyTargetId}>リンクをコピー</button>
+    <span class="copy-status" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  type CopyCommandEvent = Event & {
+    command?: string;
+    source?: EventTarget | null;
+  };
+
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  let lastCopyMessage = '';
+
+  function reportCopy(button: HTMLButtonElement, ok: boolean) {
+    const section = button.closest('.share-buttons');
+    const status = section?.querySelector<HTMLElement>('.copy-status');
+    const message = ok ? 'コピーしました' : 'コピーできませんでした';
+
+    window.clearTimeout(copyTimers.get(button));
+    button.textContent = message;
+
+    if (status) {
+      let announcement = message;
+      if (announcement === lastCopyMessage) announcement += '\u00a0';
+      lastCopyMessage = announcement;
+      status.textContent = announcement;
+    }
+
+    copyTimers.set(button, window.setTimeout(() => {
+      button.textContent = 'リンクをコピー';
+      if (status) status.textContent = '';
+    }, 2000));
+  }
+
+  async function copyShareUrl(button: HTMLButtonElement, target: HTMLElement | null) {
+    const text = target?.textContent?.trim() ?? '';
+    if (!text) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(button, true);
+    } catch {
+      reportCopy(button, false);
+    }
+  }
+
+  document.addEventListener('command', (event) => {
+    const copyEvent = event as CopyCommandEvent;
+    if (copyEvent.command !== '--copy') return;
+    if (!(copyEvent.source instanceof HTMLButtonElement)) return;
+    const target = event.target instanceof HTMLElement ? event.target : null;
+    void copyShareUrl(copyEvent.source, target);
+  }, true);
+
+  if (!('CommandEvent' in window)) {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('button[command="--copy"]');
+      if (!button) return;
+      const targetId = button.getAttribute('commandfor');
+      const target = targetId ? document.getElementById(targetId) : null;
+      void copyShareUrl(button, target);
+    });
+  }
+</script>
+
+<style>
+  .share-buttons {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .share-buttons h2 {
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .share-actions a,
+  .share-actions button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    font: inherit;
+    font-size: 0.95rem;
+    border: 1px solid var(--control-border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .share-actions a:hover,
+  .share-actions button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .share-actions button {
+    cursor: pointer;
+  }
+
+  .share-url,
+  .copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+</style>
