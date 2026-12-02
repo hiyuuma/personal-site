@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
+import PostActions from '../../components/PostActions.astro';
 import { getCollection } from 'astro:content';
 import { isVerified, formatDate } from '../../utils/content';
 
@@ -69,6 +70,7 @@ const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();
           {isVerified(a.data) && <VerifiedBadge />}
           {a.data.tags.map((t) => <span class="tag">#{t}</span>)}
         </div>
+        <PostActions postType="articles" slug={a.id} title={a.data.title} path={`/articles/${a.id}/`} variant="compact" />
         {a.data.description && <p>{a.data.description}</p>}
       </li>
     ))}

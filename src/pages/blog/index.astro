@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostActions from '../../components/PostActions.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../utils/content';
 
@@ -16,6 +17,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
           <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
           {p.data.tags.map((t) => <span class="tag">#{t}</span>)}
         </div>
+        <PostActions postType="blog" slug={p.id} title={p.data.title} path={`/blog/${p.id}/`} variant="compact" />
         {p.data.description && <p>{p.data.description}</p>}
       </li>
     ))}

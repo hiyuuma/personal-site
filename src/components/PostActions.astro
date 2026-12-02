@@ -1,0 +1,232 @@
+---
+interface Props {
+  postType: 'articles' | 'blog';
+  slug: string;
+  title: string;
+  path: string;
+  variant: 'bar' | 'compact';
+}
+
+const { postType, slug, title, path, variant } = Astro.props;
+const url = new URL(path, Astro.site ?? Astro.url).href;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const urlWithoutProtocol = url.replace(/^https?:\/\//, '');
+const hatenaUrl = url.startsWith('https:')
+  ? `https://b.hatena.ne.jp/entry/s/${urlWithoutProtocol}`
+  : `https://b.hatena.ne.jp/entry/${urlWithoutProtocol}`;
+const xUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
+---
+
+<div
+  class:list={['post-actions', variant === 'bar' ? 'post-actions-bar' : 'post-actions-compact']}
+  data-post-actions
+  data-variant={variant}
+  data-post-type={postType}
+  data-slug={slug}
+>
+  <span class="pa-stat pa-views">
+    <span class="pa-label">閲覧</span>
+    <span class="pa-value pa-views-count">—</span>
+  </span>
+  {variant === 'bar' ? (
+    <button type="button" class="pa-like" aria-pressed="false">
+      <svg class="pa-heart" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M12 21c-0.35 0-0.69-0.11-0.97-0.32C7.4 17.6 2 13.28 2 8.9 2 5.64 4.46 3 7.5 3c1.74 0 3.41 0.87 4.5 2.28C13.09 3.87 14.76 3 16.5 3 19.54 3 22 5.64 22 8.9c0 4.38-5.4 8.7-9.03 11.78-0.28 0.21-0.62 0.32-0.97 0.32z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="pa-label">いいね</span>
+      <span class="pa-value pa-likes-count">—</span>
+    </button>
+    <span class="pa-share">
+      <span class="pa-label pa-share-label">シェア</span>
+      <a href={xUrl} target="_blank" rel="noopener" aria-label="Xでシェアする">X</a>
+      <a href={lineUrl} target="_blank" rel="noopener" aria-label="LINEでシェアする">LINE</a>
+      <a href={hatenaUrl} target="_blank" rel="noopener" aria-label="はてなブックマークでシェアする">はてな</a>
+      <button type="button" class="pa-copy" data-copy-url={url}>リンクをコピー</button>
+      <span class="pa-copy-status" role="status" aria-live="polite"></span>
+    </span>
+  ) : (
+    <span class="pa-stat pa-likes">
+      <svg class="pa-heart" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M12 21c-0.35 0-0.69-0.11-0.97-0.32C7.4 17.6 2 13.28 2 8.9 2 5.64 4.46 3 7.5 3c1.74 0 3.41 0.87 4.5 2.28C13.09 3.87 14.76 3 16.5 3 19.54 3 22 5.64 22 8.9c0 4.38-5.4 8.7-9.03 11.78-0.28 0.21-0.62 0.32-0.97 0.32z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="pa-value pa-likes-count">—</span>
+    </span>
+  )}
+</div>
+
+<script>
+  function formatCount(value: number): string {
+    return value.toLocaleString('ja-JP');
+  }
+
+  function findStatElement(root: Element, selector: string): HTMLElement | null {
+    return root.querySelector<HTMLElement>(selector);
+  }
+
+  function setStats(root: Element, views: number | null, likes: number | null) {
+    const viewsEl = findStatElement(root, '.pa-views-count');
+    const likesEl = findStatElement(root, '.pa-likes-count');
+    if (viewsEl && views !== null) viewsEl.textContent = formatCount(views);
+    if (likesEl && likes !== null) likesEl.textContent = formatCount(likes);
+  }
+
+  function setLiked(root: Element, liked: boolean) {
+    const button = root.querySelector<HTMLButtonElement>('.pa-like');
+    if (button) button.setAttribute('aria-pressed', liked ? 'true' : 'false');
+  }
+
+  async function fetchJson(url: string, init?: RequestInit): Promise<Record<string, unknown> | null> {
+    try {
+      const response = await fetch(url, init);
+      if (!response.ok) return null;
+      const data = await response.json();
+      return typeof data === 'object' && data !== null ? (data as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function initBar(root: HTMLElement) {
+    const type = root.dataset.postType ?? '';
+    const slug = root.dataset.slug ?? '';
+    const query = `/api/stats?type=${encodeURIComponent(type)}&slug=${encodeURIComponent(slug)}`;
+
+    const data = await fetchJson(query);
+    if (data) {
+      const views = typeof data.views === 'number' ? data.views : null;
+      const likes = typeof data.likes === 'number' ? data.likes : null;
+      setStats(root, views, likes);
+      setLiked(root, data.liked === true);
+    }
+
+    // 詳細ページでは閲覧を1回だけ記録し、加算後の数値を表示に反映します
+    const viewResult = await fetchJson('/api/views', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type, slug }),
+    });
+    if (viewResult && typeof viewResult.views === 'number') {
+      setStats(root, viewResult.views, null);
+    }
+  }
+
+  async function initCompactList(roots: HTMLElement[]) {
+    const keys: string[] = [];
+    const byKey = new Map<string, HTMLElement[]>();
+    for (const root of roots) {
+      const key = `${root.dataset.postType}:${root.dataset.slug}`;
+      if (!byKey.has(key)) {
+        byKey.set(key, []);
+        keys.push(key);
+      }
+      byKey.get(key)!.push(root);
+    }
+    if (keys.length === 0) return;
+
+    // 一覧ページではリクエストを減らすため、まとめて1回だけ取得します
+    const chunks: string[][] = [];
+    for (let index = 0; index < keys.length; index += 50) {
+      chunks.push(keys.slice(index, index + 50));
+    }
+
+    for (const chunk of chunks) {
+      const data = await fetchJson(`/api/stats?list=${encodeURIComponent(chunk.join(','))}`);
+      const stats = data?.stats;
+      if (typeof stats !== 'object' || stats === null) continue;
+      for (const key of chunk) {
+        const entry = (stats as Record<string, unknown>)[key];
+        if (typeof entry !== 'object' || entry === null) continue;
+        const { views, likes } = entry as { views?: unknown; likes?: unknown };
+        for (const root of byKey.get(key) ?? []) {
+          setStats(
+            root,
+            typeof views === 'number' ? views : null,
+            typeof likes === 'number' ? likes : null
+          );
+        }
+      }
+    }
+  }
+
+  function initCopyButtons() {
+    document.addEventListener('click', async (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('.pa-copy');
+      if (!button) return;
+      const url = button.dataset.copyUrl ?? '';
+      if (!url) return;
+
+      const status = button.closest('.pa-share')?.querySelector<HTMLElement>('.pa-copy-status');
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+
+      const message = ok ? 'コピーしました' : 'コピーできませんでした';
+      button.textContent = message;
+      if (status) status.textContent = message;
+      window.setTimeout(() => {
+        button.textContent = 'リンクをコピー';
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+
+  function initLikeButtons() {
+    document.addEventListener('click', async (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('.pa-like');
+      if (!button || button.disabled) return;
+      const root = button.closest<HTMLElement>('[data-post-actions]');
+      if (!root) return;
+
+      button.disabled = true;
+      try {
+        const data = await fetchJson('/api/likes', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ type: root.dataset.postType, slug: root.dataset.slug }),
+        });
+        if (data) {
+          if (typeof data.likes === 'number') setStats(root, null, data.likes);
+          if (typeof data.liked === 'boolean') setLiked(root, data.liked);
+        }
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  const bars: HTMLElement[] = [];
+  const compacts: HTMLElement[] = [];
+  document.querySelectorAll<HTMLElement>('[data-post-actions]').forEach((el) => {
+    if (el.dataset.variant === 'bar') bars.push(el);
+    else compacts.push(el);
+  });
+
+  for (const bar of bars) {
+    void initBar(bar);
+  }
+  if (compacts.length > 0) {
+    void initCompactList(compacts);
+  }
+  initCopyButtons();
+  initLikeButtons();
+</script>
