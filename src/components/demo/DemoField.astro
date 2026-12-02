@@ -1,0 +1,53 @@
+---
+// One native control (§3.2): radio group (fieldset/legend), select, or number input.
+// Disabled options/controls get a sentence explaining why (data-reason-for), updated by the demo script.
+interface Option { value: string; label: string }
+interface Props {
+  uid: string; // unique per demo instance (ids must be unique on the page)
+  name: string;
+  label: string;
+  kind: 'radio' | 'select' | 'number';
+  value: string | number;
+  options?: Option[];
+  min?: number;
+  max?: number;
+  unit?: string;
+  disabled?: boolean;
+  disabledValues?: string[];
+  reason?: string;
+}
+
+const { uid, name, label, kind, value, options = [], min, max, unit, disabled = false, disabledValues = [], reason } = Astro.props;
+const id = `${uid}-${name}`;
+const reasonId = `${id}-reason`;
+---
+{kind === 'radio' ? (
+  <fieldset class="demo-field" data-field={name} disabled={disabled} aria-describedby={reasonId}>
+    <legend>{label}</legend>
+    <div class="demo-options">
+      {options.map((o) => (
+        <label class="demo-option">
+          <input type="radio" name={name} value={o.value} checked={String(value) === o.value} disabled={disabledValues.includes(o.value)} />
+          <span>{o.label}</span>
+        </label>
+      ))}
+    </div>
+    <p class="demo-reason" id={reasonId} data-reason-for={name} hidden={!reason}>{reason}</p>
+  </fieldset>
+) : (
+  <div class="demo-field" data-field={name}>
+    <label for={id}>{label}</label>
+    {kind === 'select' ? (
+      <select id={id} name={name} disabled={disabled} aria-describedby={reasonId}>
+        {options.map((o) => <option value={o.value} selected={String(value) === o.value}>{o.label}</option>)}
+      </select>
+    ) : (
+      <span class="demo-number">
+        <input id={id} type="number" name={name} inputmode="numeric" min={min} max={max} step="1" value={value} disabled={disabled} aria-describedby={reasonId} />
+        <span>{unit}</span>
+        <span class="demo-range">（{min}〜{max}）</span>
+      </span>
+    )}
+    <p class="demo-reason" id={reasonId} data-reason-for={name} hidden={!reason}>{reason}</p>
+  </div>
+)}

@@ -1,0 +1,392 @@
+/* Demo frame and controls (DEMO_DESIGN.md §3). Colors come only from global.css variables;
+   the verified-badge greens are deliberately not used. */
+
+.demo {
+  container-type: inline-size;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.demo-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+h1.demo-title {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+.demo-lede p,
+.demo-nojs,
+.demo-query-error {
+  margin: 0 0 0.75rem;
+}
+
+.demo-nojs,
+.demo-query-error {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.demo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Standalone page: controls and results side by side when there is room (§3.3). */
+@container (min-width: 60rem) {
+  .demo-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .demo-form {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .demo-summary,
+  .demo-results {
+    grid-column: 2;
+  }
+
+  .demo-body .demo-summary {
+    position: sticky;
+    top: 1rem;
+    bottom: auto;
+  }
+
+  .demo-body .demo-total {
+    position: static;
+  }
+}
+
+.demo-summary {
+  /* Narrow screens: keep the total visible while scrolling the controls, inside the frame only.
+     Its containing block is .demo-body, so it sticks while the controls above are on screen. */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.demo-form {
+  margin: 0;
+}
+
+.demo-controls {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.demo-group {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.demo-group-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.demo-field {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.demo-field > legend,
+.demo-field > label {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.demo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.demo-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.demo-option input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  flex: none;
+}
+
+.demo-option:has(input:disabled),
+.demo-field:disabled .demo-option,
+.demo-controls:disabled .demo-option {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.demo-field:not(:disabled) .demo-option:has(input:disabled) span {
+  text-decoration: line-through;
+}
+
+.demo select,
+.demo input[type="number"] {
+  font: inherit;
+  box-sizing: border-box;
+  font-size: max(1rem, 1em);
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+
+.demo input[type="number"] {
+  width: 6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo select:disabled,
+.demo input:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.demo-number {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-range,
+.demo-hint,
+.demo-reason {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.demo-hint,
+.demo-reason {
+  margin: 0.25rem 0 0;
+}
+
+/* Results: total -> difference -> breakdown -> availability -> notes (§3.1) */
+.demo-results {
+  min-width: 0;
+}
+
+.demo-total {
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-total p {
+  margin: 0;
+}
+
+.demo-total-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.demo-total-value {
+  font-size: 1.125rem;
+}
+
+.demo-total-value output {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.demo-total-jpy,
+.demo-total-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.demo-subtitle {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.demo-breakdown,
+.demo-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-breakdown li {
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-breakdown summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.demo-breakdown summary::marker {
+  color: var(--muted);
+}
+
+.demo-line-label {
+  flex: 1;
+}
+
+.demo-line-usd {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.demo-line-detail {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-availability {
+  margin: 0;
+}
+
+.demo-availability > div {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-availability dt {
+  font-weight: 600;
+}
+
+.demo-availability dd {
+  margin: 0;
+}
+
+.demo-availability strong {
+  margin-inline-end: 0.5rem;
+}
+
+.demo-availability strong::after {
+  content: "：";
+}
+
+.demo-notes li {
+  position: relative;
+  padding-inline-start: 1em;
+  margin-bottom: 0.375rem;
+}
+
+.demo-notes li::before {
+  content: "・";
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.demo-actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.demo-actions button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.demo-actions button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.demo-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.demo-footnote {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.demo-footnote p {
+  margin: 0 0 0.5rem;
+}
+
+.demo-footnote p:last-child {
+  margin-bottom: 0;
+}
+
+.demo .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.demo [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 30rem) {
+  .demo {
+    padding: 1rem 0.75rem;
+    margin-inline: -0.5rem;
+  }
+}

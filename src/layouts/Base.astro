@@ -6,9 +6,10 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogType?: string;
+  wide?: boolean;
 }
 
-const { title, description, ogImage, ogType = 'website' } = Astro.props;
+const { title, description, ogImage, ogType = 'website', wide = false } = Astro.props;
 const siteName = 'Applied Knowledge Studio';
 const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
 const ogImageUrl = new URL(ogImage ?? '/og-default.png', Astro.site).href;
@@ -36,6 +37,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    <slot name="head" />
   </head>
   <body>
     <header class="site-header">
@@ -48,7 +50,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
         </nav>
       </div>
     </header>
-    <main>
+    <main class:list={[{ wide }]}>
       <slot />
     </main>
     <footer class="site-footer">

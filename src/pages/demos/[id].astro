@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import AwsCostSim from '../../demos/aws-cost-sim/AwsCostSim.astro';
+import { getCollection } from 'astro:content';
+import { DEMOS, warnIfStale } from '../../demos/registry';
+
+export function getStaticPaths() {
+  return DEMOS.map((d) => ({ params: { id: d.id }, props: { entry: d } }));
+}
+
+const { entry } = Astro.props;
+warnIfStale(entry);
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const related = entry.articles
+  .map((id) => articles.find((a) => a.id === id))
+  .filter((a) => a !== undefined);
+---
+<Base title={`デモ：${entry.title}`} description={entry.description} ogImage={`/og/demos-${entry.id}.png`} wide>
+  <link slot="head" rel="canonical" href={new URL(`/demos/${entry.id}/`, Astro.site).href} />
+  {entry.id === 'aws-cost-sim' && <AwsCostSim preset="ch05" level={1} mode="page" />}
+  <section class="demo-related" aria-labelledby="demo-related-title">
+    <h2 id="demo-related-title">このデモを使う記事</h2>
+    <ul>
+      {related.map((a) => (
+        <li><a href={`/articles/${a.id}/#demo-${entry.id}`}>{a.data.title}</a></li>
+      ))}
+    </ul>
+    <p><a href="/demos/">デモの一覧</a></p>
+  </section>
+</Base>
+
+<style>
+  .demo-related {
+    max-width: 42rem;
+  }
+</style>

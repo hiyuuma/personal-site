@@ -1,0 +1,54 @@
+---
+// Common frame for every demo (§3.1): heading, one-line description, controls | results,
+// shared actions (reset / copy URL), and the always-visible footnote.
+import '../../styles/demo.css';
+
+interface Props {
+  id: string; // demo id, also the anchor (#demo-<id>)
+  title: string; // shown as "デモ：<title>"
+  level?: 1 | 3; // 3 inside articles (under an h2), 1 on the standalone page
+  mode: 'embed' | 'page';
+  preset: string;
+  resetLabel: string;
+}
+
+const { id, title, level = 3, mode, preset, resetLabel } = Astro.props;
+const Heading = `h${level}`;
+const headingId = `demo-${id}-${preset}-title`;
+---
+<section
+  class="demo"
+  id={mode === 'embed' ? `demo-${id}` : undefined}
+  data-demo={id}
+  data-mode={mode}
+  data-preset={preset}
+  aria-labelledby={headingId}
+>
+  <Heading class="demo-title" id={headingId}>デモ：{title}</Heading>
+  <div class="demo-lede"><slot name="lede" /></div>
+  <p class="demo-nojs" data-nojs>JavaScriptを有効にすると、構成を変えて試せます。</p>
+  <p class="demo-query-error" data-query-error hidden>共有された構成の一部を読み込めなかったため、既定値を使っています。</p>
+  <div class="demo-body">
+    <form class="demo-form" aria-labelledby={headingId}>
+      <fieldset class="demo-controls" disabled data-controls>
+        <legend class="visually-hidden">構成の設定</legend>
+        <slot name="controls" />
+      </fieldset>
+    </form>
+    <div class="demo-summary">
+      <slot name="summary" />
+    </div>
+    <div class="demo-results">
+      <slot name="results" />
+    </div>
+  </div>
+  <div class="demo-actions">
+    <button type="button" data-action="reset" disabled>{resetLabel}</button>
+    <button type="button" data-action="copy" disabled>この構成のURLをコピー</button>
+    <span class="visually-hidden" role="status" data-copy-status></span>
+    {mode === 'embed' && <a data-standalone-link href={`/demos/${id}/?p=${preset}`}>この構成を単体ページで開く</a>}
+  </div>
+  <div class="demo-footnote">
+    <slot name="footnote" />
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { DEMOS, warnIfStale } from '../../demos/registry';
+import { formatIsoDate } from '../../demos/shared/format';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const titleOf = (id: string) => articles.find((a) => a.id === id)?.data.title ?? id;
+DEMOS.forEach((d) => warnIfStale(d));
+---
+<Base title="デモ" description="記事の内容を、構成や条件を変えながら確かめられるデモの一覧です。">
+  <h1>デモ</h1>
+  <p class="lede">記事の内容を、構成や条件を変えながら確かめられるデモです。結果は公開データに基づく見積もりで、実際に検証した値ではありません。</p>
+  <ul class="post-list">
+    {DEMOS.map((d) => (
+      <li>
+        <a href={`/demos/${d.id}/`}>{d.title}</a>
+        <p>{d.summary}</p>
+        <div class="post-meta">
+          <span>データ時点：{formatIsoDate(d.dataAsOf)}</span>
+          <span>計算の確認：{formatIsoDate(d.checkedDate)}</span>
+        </div>
+        <p class="post-meta">関連する記事：{d.articles.map((id, i) => (<>{i > 0 && '、'}<a class="demo-article-link" href={`/articles/${id}/`}>{titleOf(id)}</a></>))}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .post-list .demo-article-link {
+    font-weight: 400;
+    color: var(--accent);
+  }
+</style>

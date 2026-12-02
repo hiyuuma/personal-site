@@ -3,7 +3,8 @@
 
 - public/og-default.png        : generic site image
 - public/og/blog-<slug>.png    : one per blog post (title in image)
-- public/og/articles-<slug>.png: one per article
+- public/og/articles-<slug>.png: one per article (.md or .mdx)
+- public/og/demos-<id>.png      : one per demo (id and title from src/demos/registry.ts)
 
 Run before `npm run build` (scripts/deploy.sh does this). Generated PNGs are
 committed under public/og/ so a plain build works without this script.
@@ -113,12 +114,22 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     render("Applied Knowledge Studio", "実際にやって、確かめる。", os.path.join(ROOT, "public", "og-default.png"))
     for kind, label in (("blog", "ブログ"), ("articles", "記事")):
-        for md in sorted(glob.glob(os.path.join(ROOT, "src", "content", kind, "*.md"))):
+        files = glob.glob(os.path.join(ROOT, "src", "content", kind, "*.md"))
+        files += glob.glob(os.path.join(ROOT, "src", "content", kind, "*.mdx"))
+        for md in sorted(files):
             title = frontmatter_title(md)
             if not title:
                 continue
             slug = os.path.splitext(os.path.basename(md))[0]
             render(label, title, os.path.join(out_dir, f"{kind}-{slug}.png"))
+    for demo_id, title in demo_entries():
+        render("デモ", title, os.path.join(out_dir, f"demos-{demo_id}.png"))
+
+
+def demo_entries():
+    """(id, title) pairs read from src/demos/registry.ts (simple pattern match, no TS runtime)."""
+    text = open(os.path.join(ROOT, "src", "demos", "registry.ts"), encoding="utf-8").read()
+    return re.findall(r"id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)'", text)
 
 
 if __name__ == "__main__":

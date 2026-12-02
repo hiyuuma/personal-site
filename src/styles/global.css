@@ -377,3 +377,7 @@ hr {
     padding-inline: 0.5rem;
   }
 }
+
+main.wide {
+  max-width: 72rem;
+}
