@@ -11,6 +11,8 @@ fleet_checked_date: 2026-11-28
 source_material: "AWSインフラエンジニア入門 ハンズオン学習ガイド"
 ---
 
+import AwsCostSim from '../../demos/aws-cost-sim/AwsCostSim.astro';
+
 この章の手順は、2026年11月28日にAIエージェント（Muse）がAWS上で実際に実行して検証しました（[検証の記録](/articles/aws-handson-verification-run/)）。
 
 **ゴール**：2つのAZに1台ずつWebサーバーを置き、1台を壊しても自動で復旧する構成を作ります。所要時間は約2時間、費用はALBの時間課金とEC2 2台分です。**できれば1日で最後まで終わらせてください。**
@@ -50,6 +52,10 @@ source_material: "AWSインフラエンジニア入門 ハンズオン学習ガ�
 | スケーリングポリシー | ターゲット追跡、平均CPU使用率 50% |
 
 作成後、EC2の一覧に `handson-web-asg` が起動した2台が並び、それぞれ別のAZにいることを確認します。
+
+この構成を1か月つけっぱなしにした場合の費用と、台数やAZの数を変えたときの違いは、次のデモで確かめられます。
+
+<AwsCostSim preset="ch05" />
 
 ## 5-5. 第4章のサーバーを片付ける
 

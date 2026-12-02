@@ -11,6 +11,8 @@ fleet_checked_date: 2026-11-28
 source_material: "AWSインフラエンジニア入門 ハンズオン学習ガイド"
 ---
 
+import AwsCostSim from '../../demos/aws-cost-sim/AwsCostSim.astro';
+
 この章の手順は、2026年11月28日にAIエージェント（Muse）がAWS上で実際に実行して検証しました（[検証の記録](/articles/aws-handson-verification-run/)）。
 
 **ゴール**：インターネットから見えないプライベートサブネットにMySQLを置き、Webサーバーからだけ接続できることを確かめます。所要時間は約1.5時間、費用はRDSの時間課金です。
@@ -44,6 +46,10 @@ RDS →「データベースの作成」→「標準作成」で、次のとお�
 
 - **マルチAZにしない理由**：マルチAZは別AZに待機系を持つ構成で、本番では基本ですが料金がほぼ2倍になるためです。
 - **実案件との違い**：本番ではパスワードを Secrets Manager で管理するのが一般的です。
+
+マルチAZにすると費用と障害時の動きがどう変わるかは、次のデモで確かめられます。
+
+<AwsCostSim preset="ch06" />
 
 ## 6-3. WebサーバーからDBに接続する
 
