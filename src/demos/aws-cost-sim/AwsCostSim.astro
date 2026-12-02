@@ -126,14 +126,14 @@ const fieldProps = (name: (typeof FIELD_ORDER)[number]) => ({
   <Fragment slot="footnote">
     <p>
       この見積もりは、AWSが公開している料金（東京リージョン、オンデマンド、税抜）に基づく概算です。
-      料金データは{formatIsoDate(P.dataAsOf)}時点のものです。円の金額は、1ドル={formatRate(fx.jpyPerUsd)}円（{formatIsoDate(fx.asOf)}の為替相場の仲値を丸めた値）で換算した目安です。
+      料金データは{formatIsoDate(P.dataAsOf)}時点のものです。円の金額は1ドル={formatRate(fx.jpyPerUsd)}円（{formatIsoDate(fx.asOf)}の為替相場の仲値を丸めた値）で換算した目安です。
     </p>
     <p>
       無料プランのクレジット、割引プラン、消費税は含みません。新規アカウントでは、クレジットで相殺される場合があります。CloudWatch・SNS・S3は学習規模ではほぼ0円のため、計上していません。
       ALBはAZごとにパブリックIPv4を1つ持つものとして数えています。RDSの自動バックアップは、DBのストレージと同じ容量までは追加料金がかからないため、計上していません。
     </p>
     <p>
-      実際の請求額は、通信量や稼働時間によって変わります。正確な金額は<a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a>と請求画面で確認してください。
+      実際の請求額は通信量や稼働時間によって変わります。正確な金額は<a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a>と請求画面で確認してください。
     </p>
   </Fragment>
 </DemoShell>

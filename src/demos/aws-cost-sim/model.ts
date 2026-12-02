@@ -268,13 +268,13 @@ function availability(c: Config): Pick<Result, 'web' | 'zone' | 'dbFail' | 'spof
   } else {
     const parts: string[] = [];
     let level: Level = 'ok';
-    if (alb) parts.push('Webは残りのAZで続きます（処理能力は減ります）。');
+    if (alb) parts.push('Webの表示は残りのAZで続きます（処理能力は減ります）。');
     else {
       parts.push('ロードバランサーがないため、止まったAZのサーバーに接続していた利用者には表示されなくなります。');
       level = 'partial';
     }
     if (c.placement === 'private' && c.nat === 'shared') {
-      parts.push('NAT Gateway のあるAZが止まると、他のAZのサーバーも外へ出られなくなります（ソフトウェア更新などの外向きの通信）。');
+      parts.push('NAT Gateway のあるAZが止まると、他のAZのサーバーも、ソフトウェア更新などの外向きの通信ができなくなります。');
       level = 'partial';
     }
     if (c.db === 'single') {
@@ -314,9 +314,9 @@ export const NOTE_TEXT: Record<NoteKey, string> = {
   'nat-idle': 'NAT Gateway は、通信がなくても置いてあるだけで時間課金されます。',
   'rds-stop': 'RDS は一時停止しても7日後に自動で起動し、課金が再開します。停止中もストレージの料金はかかります。',
   'study-delete':
-    '学習時間の計算は、作業のたびに作成し、終わったら削除する前提です。停止したまま残すと、EBS と DB のストレージは月の全時間分かかります。',
+    '学習時間の計算では、作業のたびにリソースを作成し、終わったら削除するものとしています。停止したまま残すと、EBS と DB のストレージの料金は月の全時間分かかります。',
   'no-lb-extra': 'リクエストを振り分ける仕組みがないため、2台目以降は使われません（費用は計上しています）。',
-  'transfer-free': 'インターネットへの送信は、毎月100 GBまで無料です（アカウント全体での合計）。この無料分を引いて計算しています。',
+  'transfer-free': 'インターネットへの送信は毎月100 GBまで無料です（アカウント全体での合計）。この無料分を引いて計算しています。',
 };
 
 function notes(c: Config): NoteKey[] {
