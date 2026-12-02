@@ -3,3 +3,4 @@ dist/
 .astro/
 .dev.vars
 .wrangler/
+__pycache__/
