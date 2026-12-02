@@ -4,7 +4,7 @@ import {
   json,
   readPayload,
   readStats,
-  sha256Hex,
+  identityHash,
   stringValue,
   validTarget,
 } from './_stats-common';
@@ -24,17 +24,16 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
     return error('対象の記事が正しくありません。', 400);
   }
 
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const ipHash = await sha256Hex(ip);
+  const visitorHash = await identityHash(request);
   const now = new Date();
 
-  // 補足: 閲覧数のレート制限（同一IPで1時間100回）は設けていません。
+  // 補足: 閲覧数のレート制限（同一識別子で1時間100回）は設けていません。
   // post_views は記事ごとに1行だけ保持する方式のため、アクセス頻度を数えられないからです。
-  // 代わりに、同一IP・同一記事の24時間以内の再閲覧は加算しない方式で過剰な加算を防いでいます。
+  // 代わりに、同一識別子・同一記事の24時間以内の再閲覧は加算しない方式で過剰な加算を防いでいます。
   try {
     const viewRow = await env.DB
       .prepare('SELECT viewed_at FROM post_views WHERE post_type = ? AND slug = ? AND ip_hash = ?')
-      .bind(type, slug, ipHash)
+      .bind(type, slug, visitorHash)
       .first<{ viewed_at: string }>();
 
     const lastViewedAt = viewRow ? Date.parse(viewRow.viewed_at) : NaN;
@@ -53,7 +52,7 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
          ON CONFLICT (post_type, slug, ip_hash)
          DO UPDATE SET viewed_at = excluded.viewed_at`
       )
-      .bind(type, slug, ipHash, nowIso)
+      .bind(type, slug, visitorHash, nowIso)
       .run();
 
     await env.DB

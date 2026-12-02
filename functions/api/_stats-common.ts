@@ -25,6 +25,7 @@ export interface FunctionContext {
 
 export const POST_TYPES = new Set(['articles', 'blog']);
 export const SLUG_PATTERN = /^[A-Za-z0-9_-]+$/;
+const VISITOR_TOKEN_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
 
 export function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -47,6 +48,18 @@ export function validTarget(type: string, slug: string): boolean {
 export async function sha256Hex(value: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+// post_views / post_likes の ip_hash 列には、ブラウザトークンのハッシュ、
+// またはトークンがない利用者のIPハッシュが入ります。
+export async function identityHash(request: Request): Promise<string> {
+  const visitorToken = request.headers.get('X-Visitor-Token') ?? '';
+  if (VISITOR_TOKEN_PATTERN.test(visitorToken)) {
+    return sha256Hex(`token:${visitorToken}`);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  return sha256Hex(ip);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

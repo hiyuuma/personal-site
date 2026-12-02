@@ -69,6 +69,58 @@ const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
 </div>
 
 <script>
+  const VISITOR_TOKEN_KEY = 'aks-visitor-token';
+  const VISITOR_TOKEN_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
+  let visitorToken: string | null = null;
+
+  function createVisitorToken(): string {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+
+    const bytes = new Uint8Array(16);
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let index = 0; index < bytes.length; index += 1) {
+        bytes[index] = Math.floor(Math.random() * 256);
+      }
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  // いいねの二重防止と閲覧の24時間重複防止のため、ブラウザごとの識別子を送信します
+  function getVisitorToken(): string {
+    if (visitorToken) return visitorToken;
+
+    try {
+      const saved = window.localStorage.getItem(VISITOR_TOKEN_KEY);
+      if (saved && VISITOR_TOKEN_PATTERN.test(saved)) {
+        visitorToken = saved;
+        return visitorToken;
+      }
+    } catch {
+    }
+
+    visitorToken = createVisitorToken();
+    try {
+      window.localStorage.setItem(VISITOR_TOKEN_KEY, visitorToken);
+    } catch {
+    }
+    return visitorToken;
+  }
+
+  function visitorHeaders(): Record<string, string> {
+    return { 'X-Visitor-Token': getVisitorToken() };
+  }
+
+  function jsonHeaders(): Record<string, string> {
+    return { 'content-type': 'application/json', ...visitorHeaders() };
+  }
+
   function formatCount(value: number): string {
     return value.toLocaleString('ja-JP');
   }
@@ -105,7 +157,7 @@ const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
     const slug = root.dataset.slug ?? '';
     const query = `/api/stats?type=${encodeURIComponent(type)}&slug=${encodeURIComponent(slug)}`;
 
-    const data = await fetchJson(query);
+    const data = await fetchJson(query, { headers: visitorHeaders() });
     if (data) {
       const views = typeof data.views === 'number' ? data.views : null;
       const likes = typeof data.likes === 'number' ? data.likes : null;
@@ -116,7 +168,7 @@ const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
     // 詳細ページでは閲覧を1回だけ記録し、加算後の数値を表示に反映します
     const viewResult = await fetchJson('/api/views', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: jsonHeaders(),
       body: JSON.stringify({ type, slug }),
     });
     if (viewResult && typeof viewResult.views === 'number') {
@@ -144,7 +196,9 @@ const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
     }
 
     for (const chunk of chunks) {
-      const data = await fetchJson(`/api/stats?list=${encodeURIComponent(chunk.join(','))}`);
+      const data = await fetchJson(`/api/stats?list=${encodeURIComponent(chunk.join(','))}`, {
+        headers: visitorHeaders(),
+      });
       const stats = data?.stats;
       if (typeof stats !== 'object' || stats === null) continue;
       for (const key of chunk) {
@@ -201,7 +255,7 @@ const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
       try {
         const data = await fetchJson('/api/likes', {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: jsonHeaders(),
           body: JSON.stringify({ type: root.dataset.postType, slug: root.dataset.slug }),
         });
         if (data) {

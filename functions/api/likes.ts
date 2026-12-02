@@ -4,7 +4,7 @@ import {
   json,
   readPayload,
   readStats,
-  sha256Hex,
+  identityHash,
   stringValue,
   validTarget,
 } from './_stats-common';
@@ -24,8 +24,7 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
     return error('対象の記事が正しくありません。', 400);
   }
 
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const ipHash = await sha256Hex(ip);
+  const visitorHash = await identityHash(request);
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
   // 補足: レート制限は post_likes の created_at から数えています。
@@ -34,7 +33,7 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
   try {
     const countRow = await env.DB
       .prepare('SELECT COUNT(*) AS count FROM post_likes WHERE ip_hash = ? AND created_at >= ?')
-      .bind(ipHash, since)
+      .bind(visitorHash, since)
       .first<{ count: number }>();
 
     if ((countRow?.count ?? 0) >= RATE_LIMIT_PER_HOUR) {
@@ -43,14 +42,14 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
 
     const existing = await env.DB
       .prepare('SELECT 1 AS liked FROM post_likes WHERE post_type = ? AND slug = ? AND ip_hash = ?')
-      .bind(type, slug, ipHash)
+      .bind(type, slug, visitorHash)
       .first<{ liked: number }>();
 
     let liked: boolean;
     if (existing) {
       await env.DB
         .prepare('DELETE FROM post_likes WHERE post_type = ? AND slug = ? AND ip_hash = ?')
-        .bind(type, slug, ipHash)
+        .bind(type, slug, visitorHash)
         .run();
       await env.DB
         .prepare(
@@ -65,7 +64,7 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
     } else {
       await env.DB
         .prepare('INSERT INTO post_likes (post_type, slug, ip_hash, created_at) VALUES (?, ?, ?, ?)')
-        .bind(type, slug, ipHash, new Date().toISOString())
+        .bind(type, slug, visitorHash, new Date().toISOString())
         .run();
       await env.DB
         .prepare(

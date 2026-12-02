@@ -4,7 +4,7 @@ import {
   error,
   json,
   readStats,
-  sha256Hex,
+  identityHash,
   validTarget,
   POST_TYPES,
   SLUG_PATTERN,
@@ -27,14 +27,13 @@ export async function onRequestGet({ request, env }: FunctionContext): Promise<R
     return error('対象の記事が正しくありません。', 400);
   }
 
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const ipHash = await sha256Hex(ip);
+  const visitorHash = await identityHash(request);
 
   try {
     const stats = await readStats(env.DB, type, slug);
     const likeRow = await env.DB
       .prepare('SELECT 1 AS liked FROM post_likes WHERE post_type = ? AND slug = ? AND ip_hash = ?')
-      .bind(type, slug, ipHash)
+      .bind(type, slug, visitorHash)
       .first<{ liked: number }>();
 
     return json({ views: stats.views, likes: stats.likes, liked: likeRow !== null });
