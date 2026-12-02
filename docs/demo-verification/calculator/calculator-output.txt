@@ -1,0 +1,56 @@
+## ec2-1.log
+after OD ['Total Monthly cost: 9.93 USD'] True
+after EBS ['Total Monthly cost: 10.70 USD']
+1 instances x 0.0136 USD On Demand hourly cost x 730 hours in a month = 9.928000 USD
+On-Demand instances (monthly): 9.928000 USD
+8 GB x 1.00 instance months x 0.096 USD = 0.77 USD (EBS Storage Cost)
+EBS Storage Cost: 0.77 USD
+Amazon Elastic Block Store (EBS) total cost (monthly): 0.77 USD
+Total Upfront cost: 0.00 USD
+Total Monthly cost: 10.70 USD
+
+## ec2-2.log
+after OD ['Total Monthly cost: 19.86 USD'] True
+after EBS ['Total Monthly cost: 21.40 USD']
+2 instances x 0.0136 USD On Demand hourly cost x 730 hours in a month = 19.856000 USD
+On-Demand instances (monthly): 19.856000 USD
+8 GB x 2.00 instance months x 0.096 USD = 1.54 USD (EBS Storage Cost)
+EBS Storage Cost: 1.54 USD
+Amazon Elastic Block Store (EBS) total cost (monthly): 1.54 USD
+Total Upfront cost: 0.00 USD
+Total Monthly cost: 21.40 USD
+
+## elb2.log
+1 load balancers x 0.0243 USD per hour x 730 hours in a month = 17.74 USD
+Application Load Balancer fixed hourly charges (monthly): 17.74 USD
+Max (0 USD, 0 USD) = 0.00 paid rules per request
+Application Load Balancer LCU usage charges (monthly): 0.00 USD
+Total Upfront cost: 0.00 USD
+Total Monthly cost: 17.74 USD
+['Total Monthly cost: 17.74 USD']
+
+## vpc3.log
+### ip=1 nat=0 ['Total Monthly cost: 3.65 USD']
+    730 hours in a month x 0.062 USD = 45.26 USD (Gateway usage hourly cost)
+    730 hours in a month x 0.062 USD = 45.26 USD per AZ
+    45.26 USD per AZ x 3 AZs = 135.78 USD per gateway
+    135.78 USD per gateway x 5 gateways = 678.90 USD (Gateway usage hourly cost)
+### ip=4 nat=0 ['Total Monthly cost: 14.60 USD']
+### ip=4 nat=2 ['Total Monthly cost: 105.12 USD']
+    730 hours in a month x 0.062 USD = 45.26 USD (Gateway usage hourly cost)
+    730 hours in a month x 0.062 USD = 45.26 USD per AZ
+    45.26 USD per AZ x 3 AZs = 135.78 USD per gateway
+    135.78 USD per gateway x 5 gateways = 678.90 USD (Gateway usage hourly cost)
+
+## rds2.log
+### Single-AZ ['Total Monthly cost: 21.01 USD']
+    1 instance(s) x 0.025 USD hourly x (100 / 100 Utilized/Month) x 730 hours in a month = 18.2500 USD
+    RDS MySQL cost (monthly): 18.25 USD
+    RDS MySQL cost (upfront): 0.00 USD
+    Monthly Cost for RDS Proxy (monthly): 0.00 USD
+    20 GB x 0.138 USD x 1 instances = 2.76 USD (Storage Cost)
+    Storage pricing (monthly): 2.76 USD
+    Monthly Cost for RDS MySQL Database Insights (monthly): 0.00 USD
+    Cost for RDS Extended Support (monthly): 0.00 USD
+### Multi-AZ ['Total Monthly cost: 42.02 USD']
+
