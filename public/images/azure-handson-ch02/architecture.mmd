@@ -1,0 +1,10 @@
+flowchart TB
+    User["利用者（ブラウザ）"]
+    subgraph RG["リソースグループ rg-aks-handson"]
+        subgraph Plan["App Serviceプラン plan-handson<br/>Linux / F1（無料）"]
+            App["Webアプリ<br/>Node.js 22 LTS<br/>azurewebsites.net"]
+        end
+        Logs["ログ<br/>アプリケーションログ／Webサーバーログ"]
+    end
+    User -->|"HTTPS（443）"| App
+    App -->|"標準出力・アクセスログ"| Logs
