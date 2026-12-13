@@ -27,7 +27,20 @@ fleet_checked_date: 2026-12-13
 
 全体の関係は次の図の通りです。
 
-![この章で作る構成。ブラウザからHTTPSでWebアプリへアクセスし、アプリのログはApp Service側に集まります](/images/azure-handson-ch02/architecture.svg)
+```mermaid
+flowchart LR
+    User["ブラウザ"]
+    subgraph RG["リソースグループ"]
+        subgraph Plan["App Serviceプラン（Linux / F1）"]
+            App["Webアプリ（Node.js）"]
+        end
+        Logs["ログ"]
+    end
+    User -->|HTTPS| App
+    App -->|アクセスログ等| Logs
+```
+
+ブラウザからHTTPSでWebアプリへアクセスし、アプリのログはApp Service側に集まります。
 
 この章の費用は0円です。F1は無料プランのため、App Serviceプラン自体に料金はかかりません。その代わり、F1には1日あたりのコンピュート時間（60分）などの上限があります。検証のような短時間の利用では問題になりにくい範囲ですが、本番用途では有料プランが前提になります。
 

@@ -60,5 +60,38 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
         <a href="/rss.xml">RSS</a>
       </div>
     </footer>
+    <script>
+      // Mermaid: ```mermaid のコードブロックがあるページでのみ動的 import する。
+      // 図のない記事には mermaid のバンドルを読み込ませない。
+      const mermaidPres = document.querySelectorAll('pre[data-language="mermaid"]');
+      if (mermaidPres.length > 0) {
+        const { default: mermaid } = await import('mermaid');
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'default',
+          themeVariables: {
+            fontFamily:
+              '"Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif',
+          },
+        });
+        let seq = 0;
+        for (const pre of mermaidPres) {
+          const code = pre.querySelector('code');
+          if (!code) continue;
+          const source = (code.textContent ?? '').replace(/\s+$/, '');
+          if (!source) continue;
+          try {
+            const { svg } = await mermaid.render(`mermaid-diagram-${seq++}`, source);
+            const wrapper = document.createElement('div');
+            wrapper.className = 'mermaid-diagram';
+            wrapper.innerHTML = svg;
+            pre.replaceWith(wrapper);
+          } catch {
+            // 描画に失敗した場合は元のコードブロックをそのまま残す
+          }
+        }
+      }
+    </script>
   </body>
 </html>

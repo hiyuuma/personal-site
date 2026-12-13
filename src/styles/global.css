@@ -382,6 +382,18 @@ main.wide {
   max-width: 72rem;
 }
 
+/* Mermaid 図（サイト側レンダリング） */
+.mermaid-diagram {
+  margin: 1.5rem 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* 記事アクション（閲覧数・いいね・シェア） */
 .post-actions {
   display: flex;
