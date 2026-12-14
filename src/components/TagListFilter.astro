@@ -23,7 +23,8 @@ const { tags, listId, withCategory = false } = Astro.props;
 </div>
 
 <script is:inline define:vars={{ listId, withCategory }}>
-  (function () {
+  // このスクリプトは一覧リストより前に置かれるため、DOM構築完了を待って初期化する
+  function initTagFilter() {
     const PARAM = 'tags';
     const list = document.getElementById(listId);
     if (!list) return;
@@ -123,5 +124,11 @@ const { tags, listId, withCategory = false } = Astro.props;
     parseTagsFromUrl().forEach((t) => selected.add(t));
     syncChipUi();
     applyFilter();
-  })();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTagFilter);
+  } else {
+    initTagFilter();
+  }
 </script>
