@@ -1,0 +1,127 @@
+---
+interface Props {
+  tags: string[];
+  listId: string;
+  withCategory?: boolean;
+}
+
+const { tags, listId, withCategory = false } = Astro.props;
+---
+
+<div class="tag-filter" id={`tag-filter-${listId}`} data-list-id={listId}>
+  <span class="tag-filter-label">タグ</span>
+  <div class="tag-chips" id="tag-chips" role="group" aria-label="タグで絞り込み">
+    {tags.map((t) => (
+      <button type="button" class="tag-chip" data-tag={t} aria-pressed="false">
+        #{t}
+      </button>
+    ))}
+  </div>
+  <button type="button" class="tag-clear" id={`tag-clear-${listId}`} hidden>
+    すべて解除
+  </button>
+</div>
+
+<script is:inline define:vars={{ listId, withCategory }}>
+  (function () {
+    const PARAM = 'tags';
+    const list = document.getElementById(listId);
+    if (!list) return;
+
+    const filterRoot = document.getElementById(`tag-filter-${listId}`);
+    const chips = filterRoot?.querySelectorAll('.tag-chip') ?? [];
+    const clearBtn = document.getElementById(`tag-clear-${listId}`);
+    const countEl = document.getElementById('filter-count');
+    const emptyEl = document.getElementById(`filter-empty-${listId}`);
+    const catSel = withCategory ? document.getElementById('filter-category') : null;
+    const items = list.querySelectorAll(':scope > li');
+
+    const selected = new Set();
+
+    function parseTagsFromUrl() {
+      const raw = new URLSearchParams(location.search).get(PARAM);
+      if (!raw) return [];
+      return raw.split(',').map((part) => decodeURIComponent(part)).filter(Boolean);
+    }
+
+    function syncUrl() {
+      const params = new URLSearchParams(location.search);
+      if (selected.size === 0) {
+        params.delete(PARAM);
+      } else {
+        params.set(
+          PARAM,
+          [...selected].map((t) => encodeURIComponent(t)).join(','),
+        );
+      }
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
+    }
+
+    function syncChipUi() {
+      chips.forEach((btn) => {
+        const tag = btn.dataset.tag;
+        const on = selected.has(tag);
+        btn.classList.toggle('tag-chip--selected', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (clearBtn) clearBtn.hidden = selected.size === 0;
+    }
+
+    function itemTagList(li) {
+      return (li.dataset.tags || '').split(',').filter(Boolean);
+    }
+
+    function applyFilter() {
+      const cat = catSel ? catSel.value : '';
+      let visible = 0;
+      items.forEach((li) => {
+        const catOk = !cat || li.dataset.category === cat;
+        const tagsOnItem = itemTagList(li);
+        const tagOk =
+          selected.size === 0 || [...selected].every((t) => tagsOnItem.includes(t));
+        const show = catOk && tagOk;
+        li.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    /** チップ・一覧内タグ共通: クリックでそのタグを選択セットに追加／既に選択中なら外す（トグル）。 */
+    function toggleTag(tag) {
+      if (!tag) return;
+      if (selected.has(tag)) selected.delete(tag);
+      else selected.add(tag);
+      syncChipUi();
+      syncUrl();
+      applyFilter();
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => toggleTag(btn.dataset.tag));
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        selected.clear();
+        syncChipUi();
+        syncUrl();
+        applyFilter();
+      });
+    }
+
+    if (catSel) catSel.addEventListener('change', applyFilter);
+
+    list.addEventListener('click', (event) => {
+      const el = event.target instanceof Element ? event.target.closest('.tag-clickable') : null;
+      if (!el) return;
+      event.preventDefault();
+      toggleTag(el.dataset.tag);
+    });
+
+    parseTagsFromUrl().forEach((t) => selected.add(t));
+    syncChipUi();
+    applyFilter();
+  })();
+</script>

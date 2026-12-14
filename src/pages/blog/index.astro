@@ -1,21 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostActions from '../../components/PostActions.astro';
+import TagListFilter from '../../components/TagListFilter.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../utils/content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
 <Base title="ブログ" description="技術的な覚え書きと日々のテキスト">
   <h1>ブログ</h1>
-  <ul class="post-list">
+  <div class="filter-bar">
+    <TagListFilter tags={tags} listId="blog-list" />
+    <span class="filter-count"><span id="filter-count">{posts.length}</span> 件</span>
+  </div>
+  <p class="filter-empty" id="filter-empty-blog-list" hidden>
+    該当する記事がありません
+  </p>
+  <ul class="post-list" id="blog-list">
     {posts.map((p) => (
-      <li>
+      <li data-tags={p.data.tags.join(',')}>
         <a href={`/blog/${p.id}/`}>{p.data.title}</a>
         <div class="post-meta">
           <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
-          {p.data.tags.map((t) => <span class="tag">#{t}</span>)}
+          {p.data.tags.map((t) => (
+            <button type="button" class="tag tag-clickable" data-tag={t}>
+              #{t}
+            </button>
+          ))}
         </div>
         <PostActions postType="blog" slug={p.id} title={p.data.title} path={`/blog/${p.id}/`} variant="compact" />
         {p.data.description && <p>{p.data.description}</p>}

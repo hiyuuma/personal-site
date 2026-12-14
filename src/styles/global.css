@@ -269,6 +269,104 @@ article > .post-meta {
   font-size: 0.8rem;
 }
 
+.tag-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+
+.tag-link:hover {
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+button.tag-clickable {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button.tag-clickable:hover {
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.tag-filter-label {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.tag-chip {
+  font: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.8rem;
+}
+
+.tag-chip:hover {
+  color: var(--accent);
+  border-color: var(--control-border);
+}
+
+.tag-chip--selected {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tag-chip--selected:hover {
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.tag-clear {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tag-clear:hover {
+  border-color: var(--control-border);
+}
+
+.tag-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filter-empty {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
