@@ -3,7 +3,7 @@ title: "筋トレメニュー生成を作りました：12本中で最大の40KB
 date: 2026-12-17
 description: "部位・時間・器具を選ぶとトレーニングメニューを生成するアプリを、OpenCode v2（DeepSeek V4.1 Flash）で作りました。種目データの分量がファイルサイズに表れた制作の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "筋トレ", "健康"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第11弾は、その日の筋トレメニューを自動で組むアプリです。

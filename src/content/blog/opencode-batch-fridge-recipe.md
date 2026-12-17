@@ -3,7 +3,7 @@ title: "冷蔵庫の余り物レシピ提案を作りました：食材チップ
 date: 2026-12-17
 description: "手元の食材を選ぶと作れるレシピと不足食材を提案するアプリを、OpenCode v2（DeepSeek V4.1 Flash）で作りました。約1分20秒で完成した制作の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "レシピ", "暮らし"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第5弾は、冷蔵庫の余り物を減らすためのレシピ提案アプリです。第2波（実用系8本）の1本目になります。

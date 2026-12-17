@@ -3,7 +3,7 @@ title: "割り勘計算を作りました：Flash Fast で34秒、速いモデ�
 date: 2026-12-17
 description: "端数の丸め単位が選べる割り勘計算アプリを、OpenCode v2（DeepSeek V4.1 Flash Fast）で作りました。新モデルの実験枠として割り当て、約34秒で完成した結果をまとめます。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "割り勘", "飲み会"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第10弾は、飲み会の割り勘計算アプリです。この1本は、v2 で追加された新モデル「DeepSeek V4.1 Flash Fast」の実験枠として割り当てました。

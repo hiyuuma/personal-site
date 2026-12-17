@@ -3,7 +3,7 @@ title: "集中ポモドーロRPGを作りました：集中するほどキャラ
 date: 2026-12-17
 description: "ポモドーロタイマーに経験値とキャラクターの進化を取り入れた「集中ポモドーロRPG」を、OpenCode v2（DeepSeek V4.1 Flash）で作りました。約4分40秒で完成した制作の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "ポモドーロ", "生産性"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第4弾は、集中作業のためのポモドーロタイマーに、育成ゲームの要素を組み合わせたアプリです。

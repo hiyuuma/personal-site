@@ -3,7 +3,7 @@ title: "クラウド用語タイピングを作りました：OpenCode量産実�
 date: 2026-12-17
 description: "AWS / Azure / GCP の用語50語でタイピング練習ができる単一HTMLアプリを、OpenCode v2（DeepSeek V4.1 Flash）に仕様書だけを渡して作りました。制作の経緯と検収結果をまとめます。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "タイピング", "クラウド学習"]
-draft: true
+draft: false
 ---
 
 コーディングエージェントの OpenCode を実務に使えるか確かめるため、仕様書だけを渡して小さな Web アプリを量産する実験を行いました。本記事はその第1弾として作った「クラウド用語タイピング」の紹介です。

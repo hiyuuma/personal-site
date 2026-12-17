@@ -3,7 +3,7 @@ title: "学習ストリーク記録を作りました：連続日数とヒート
 date: 2026-12-17
 description: "毎日の学習を記録して連続日数と28日ヒートマップを表示するアプリを、OpenCode v2（DeepSeek V4.1 Flash）で作りました。約1分40秒で完成した制作の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "学習記録", "習慣化"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第6弾は、学習の継続を記録するアプリです。資格学習やハンズオンの習慣化に使えるものを目指しました。

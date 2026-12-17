@@ -3,7 +3,7 @@ title: "都道府県クイズを作りました：47都道府県データと復�
 date: 2026-12-17
 description: "県庁所在地と名物から出題する47都道府県クイズを、OpenCode v2（DeepSeek V4.1 Flash）で作りました。約1分30秒で完成した、量産実験の最終12本目の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "クイズ", "地理"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第12弾は、47都道府県のクイズアプリです。これが今回の量産の最後の1本になります。

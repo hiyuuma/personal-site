@@ -3,7 +3,7 @@ title: "読書ログを作りました：読みたい本から読了までを1�
 date: 2026-12-17
 description: "本のステータス管理、★評価、一言メモ、月別読了数を備えた読書ログアプリを、OpenCode v2（DeepSeek V4.1 Flash）で作りました。約1分30秒で完成した制作の記録です。"
 tags: ["OpenCode", "AIエージェント", "DeepSeek", "読書記録"]
-draft: true
+draft: false
 ---
 
 OpenCode 量産実験の第9弾は、読書の記録アプリです。積ん読が増えがちな自分への対策も兼ねています。
